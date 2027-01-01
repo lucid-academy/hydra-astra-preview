@@ -151,7 +151,8 @@ function eventCard([level, id, title, description]) {
   const label = Object.values(lands).find(land => land.level === level)?.name ?? 'Upper Dark';
   return {
     key: 'event_' + id, title, description, label, action: 'Open map',
-    query: `scene=map&seed=123&eventScene=1&event=${id}` + (level === 1 ? '' : '&depth=' + level),
+    // At the lair its foreground reeds can hide the adjacent event marker.
+    query: `scene=map&seed=123&eventScene=1&event=${id}` + (level === 1 ? '&near=muck&zoom=1.65' : '&depth=' + level),
   };
 }
 
